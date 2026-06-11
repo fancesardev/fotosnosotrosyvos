@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Mensaje para la banda</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
@@ -17,8 +13,8 @@
             justify-content: center;
             align-items: center;
             padding: 24px;
-            background: radial-gradient(circle at top left, rgba(255, 216, 156, 0.18), transparent 25%),
-                        radial-gradient(circle at bottom right, rgba(200, 68, 25, 0.18), transparent 25%),
+            background: radial-gradient(circle at top left, rgba(255,216,156,0.18), transparent 25%),
+                        radial-gradient(circle at bottom right, rgba(200,68,25,0.18), transparent 25%),
                         linear-gradient(135deg, #7b3b10 0%, #c36022 45%, #f7d9a4 100%);
             color: #402b1a;
         }
@@ -34,8 +30,8 @@
         }
         .card {
             position: relative;
-            background: rgba(255, 248, 236, 0.98);
-            border: 1px solid rgba(200, 80, 20, 0.15);
+            background: rgba(255,248,236,0.98);
+            border: 1px solid rgba(200,80,20,0.15);
             border-radius: 36px;
             max-width: 520px;
             width: 100%;
@@ -44,193 +40,103 @@
             text-align: center;
             overflow: hidden;
         }
-        .card::before,
-        .card::after {
+        .card::before, .card::after {
             content: '';
             position: absolute;
             border-radius: 60%;
             opacity: 0.16;
         }
         .card::before {
-            width: 160px;
-            height: 160px;
-            top: -40px;
-            left: -30px;
-            background: radial-gradient(circle, rgba(252, 213, 145, 1) 0%, transparent 70%);
+            width: 160px; height: 160px;
+            top: -40px; left: -30px;
+            background: radial-gradient(circle, rgba(252,213,145,1) 0%, transparent 70%);
         }
         .card::after {
-            width: 120px;
-            height: 120px;
-            bottom: -30px;
-            right: -20px;
-            background: radial-gradient(circle, rgba(197, 66, 28, 1) 0%, transparent 75%);
+            width: 120px; height: 120px;
+            bottom: -30px; right: -20px;
+            background: radial-gradient(circle, rgba(197,66,28,1) 0%, transparent 75%);
         }
-        h1 {
-            font-size: 2.05rem;
-            margin-bottom: 10px;
-            color: #5c3317;
-            letter-spacing: 0.03em;
-            text-shadow: 1px 1px 0 rgba(255,255,255,0.7);
-        }
+        h1 { font-size: 2.05rem; margin-bottom: 10px; color: #5c3317; letter-spacing: 0.03em; text-shadow: 1px 1px 0 rgba(255,255,255,0.7); }
         .band-name {
-            font-size: 0.95rem;
-            color: #b24f1d;
-            font-weight: 700;
-            margin-bottom: 24px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            position: relative;
-            display: inline-block;
-            padding: 0 0.8em;
+            font-size: 0.95rem; color: #b24f1d; font-weight: 700;
+            margin-bottom: 24px; letter-spacing: 0.2em; text-transform: uppercase;
+            position: relative; display: inline-block; padding: 0 0.8em;
         }
-        .band-name::before,
-        .band-name::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            width: 40px;
-            height: 2px;
-            background: rgba(178, 79, 29, 0.7);
+        .band-name::before, .band-name::after {
+            content: ''; position: absolute; top: 50%;
+            width: 40px; height: 2px; background: rgba(178,79,29,0.7);
         }
-        .band-name::before {
-            left: 0;
-            transform: translate(-110%, -50%);
-        }
-        .band-name::after {
-            right: 0;
-            transform: translate(110%, -50%);
-        }
+        .band-name::before { left: 0; transform: translate(-110%, -50%); }
+        .band-name::after  { right: 0; transform: translate(110%, -50%); }
         .photo-area {
             background: linear-gradient(180deg, #fff3e6 0%, #ffe4c4 100%);
-            border-radius: 28px;
-            padding: 22px;
-            margin-bottom: 20px;
-            border: 2px dashed rgba(178, 79, 29, 0.75);
+            border-radius: 28px; padding: 22px; margin-bottom: 20px;
+            border: 2px dashed rgba(178,79,29,0.75);
             cursor: pointer;
             transition: transform 0.2s ease, background 0.2s ease;
         }
-        .photo-area:hover {
-            transform: translateY(-2px);
-            background: linear-gradient(180deg, #fff7ef 0%, #ffebd6 100%);
-        }
-        .photo-label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
-            color: #6a3219;
-        }
+        .photo-area:hover { transform: translateY(-2px); background: linear-gradient(180deg, #fff7ef 0%, #ffebd6 100%); }
+        .photo-label { display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 600; color: #6a3219; }
         .photo-label span {
-            background: rgba(255,255,255,0.94);
-            padding: 10px 22px;
-            border-radius: 999px;
-            font-size: 0.95rem;
-            letter-spacing: 0.01em;
+            background: rgba(255,255,255,0.94); padding: 10px 22px;
+            border-radius: 999px; font-size: 0.95rem; letter-spacing: 0.01em;
             box-shadow: 0 10px 20px rgba(0,0,0,0.06);
         }
         #preview {
-            width: 100%;
-            max-height: 220px;
-            object-fit: cover;
-            border-radius: 24px;
-            margin-top: 18px;
-            display: none;
+            width: 100%; max-height: 220px; object-fit: cover;
+            border-radius: 24px; margin-top: 18px; display: none;
             border: 4px solid rgba(255,255,255,0.95);
             box-shadow: 0 8px 18px rgba(0,0,0,0.12);
         }
         textarea {
-            width: 100%;
-            padding: 16px 18px;
-            font-size: 1rem;
-            border-radius: 26px;
-            border: 1px solid rgba(178, 79, 29, 0.3);
-            font-family: inherit;
-            resize: vertical;
-            margin-bottom: 20px;
-            background: #fff6ed;
-            color: #4d2917;
-            min-height: 120px;
+            width: 100%; padding: 16px 18px; font-size: 1rem;
+            border-radius: 26px; border: 1px solid rgba(178,79,29,0.3);
+            font-family: inherit; resize: vertical; margin-bottom: 20px;
+            background: #fff6ed; color: #4d2917; min-height: 120px;
             box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
         }
-        textarea:focus {
-            outline: none;
-            border-color: #d27e48;
-            box-shadow: 0 0 0 4px rgba(255, 210, 164, 0.35);
-        }
+        textarea:focus { outline: none; border-color: #d27e48; box-shadow: 0 0 0 4px rgba(255,210,164,0.35); }
         button {
             background: linear-gradient(135deg, #b24417 0%, #f4b25d 100%);
-            border: none;
-            color: #fffefc;
-            font-weight: 800;
-            font-size: 1.14rem;
-            padding: 15px 24px;
-            border-radius: 999px;
-            width: 100%;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 10px 0 rgba(130, 44, 17, 0.7);
-            transform: translateY(-2px);
+            border: none; color: #fffefc; font-weight: 800; font-size: 1.14rem;
+            padding: 15px 24px; border-radius: 999px; width: 100%;
+            cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 0 rgba(130,44,17,0.7); transform: translateY(-2px);
         }
-        button:hover {
-            transform: translateY(-4px);
-        }
-        button:active {
-            transform: translateY(2px);
-            box-shadow: 0 4px 0 rgba(130, 44, 17, 0.7);
-        }
+        button:hover  { transform: translateY(-4px); }
+        button:active { transform: translateY(2px); box-shadow: 0 4px 0 rgba(130,44,17,0.7); }
+        button:disabled { opacity: 0.7; cursor: not-allowed; }
         .status {
-            margin-top: 20px;
-            font-size: 0.95rem;
-            padding: 14px 16px;
-            border-radius: 999px;
-            background: rgba(255,255,255,0.92);
-            color: #4d2917;
-            border: 1px solid rgba(178, 79, 29, 0.2);
+            margin-top: 20px; font-size: 0.95rem; padding: 14px 16px;
+            border-radius: 999px; background: rgba(255,255,255,0.92);
+            color: #4d2917; border: 1px solid rgba(178,79,29,0.2);
+            transition: background 0.3s;
         }
-        .footer {
-            margin-top: 24px;
-            font-size: 0.78rem;
-            color: #7a4d31;
-            opacity: 0.9;
-        }
-        input[type="file"] {
-            display: none;
-        }
-        .progress {
-            display: none;
-            width: 100%;
-            height: 6px;
-            background: #f3d5b1;
-            border-radius: 3px;
-            margin-top: 10px;
-            overflow: hidden;
-        }
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #d66d26 0%, #f6b863 100%);
-            transition: width 0.3s;
-        }
+        .footer { margin-top: 24px; font-size: 0.78rem; color: #7a4d31; opacity: 0.9; }
+        input[type="file"] { display: none; }
+        .progress { display: none; width: 100%; height: 6px; background: #f3d5b1; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+        .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #d66d26 0%, #f6b863 100%); transition: width 0.3s; }
+        .char-count { font-size: 0.78rem; color: #7a4d31; text-align: right; margin-top: -14px; margin-bottom: 14px; }
     </style>
 </head>
 <body>
 <div class="card">
-    <h1>� ¡Saluda a la Chicos de Nockaish!</h1>
+    <h1>🎸 ¡Saluda a los Chicos de Nockaish!</h1>
     <div class="band-name">NOCKAISH ::: NOSOTROS Y VOS :::</div>
 
     <div class="photo-area" id="photoArea">
         <label for="fotoInput" class="photo-label">
-            📸 <span>Toca para elegir foto (cámara o galería)</span>
+            📸 <span>Tocá para elegir foto (cámara o galería)</span>
         </label>
-        <input type="file" id="fotoInput" accept="image/*">
-        <img id="preview" alt="Vista previa">
+        <input type="file" id="fotoInput" accept="image/*" capture="environment">
+        <img id="preview" alt="Vista previa de tu foto">
         <div class="progress" id="progress">
             <div class="progress-bar" id="progressBar"></div>
         </div>
     </div>
 
-    <textarea id="mensaje" rows="3" placeholder="Escribe tu mensaje para la banda... (máximo 500 caracteres)"></textarea>
+    <textarea id="mensaje" rows="3" maxlength="500" placeholder="Escribí tu mensaje para la banda... (máximo 500 caracteres)"></textarea>
+    <div class="char-count"><span id="charCount">0</span>/500</div>
 
     <button id="enviarBtn">📨 Enviar mensaje y foto</button>
     <div id="status" class="status">✅ Listo para recibir tu apoyo</div>
@@ -238,37 +144,41 @@
 </div>
 
 <script>
-    // ---------- CONFIGURACIÓN DE TELEGRAM ----------
-    const BOT_TOKEN = '8985720403:AAFEd2JJtq7zfUCXFOYHoOcVvvjLwzCWzKE';        // <--- REEMPLAZA
-    const CHAT_ID = '1526252864';        // <--- REEMPLAZA
+    // ── CONFIGURACIÓN ──────────────────────────────────────────────
+    const BOT_TOKEN = '8985720403:AAFEd2JJtq7zfUCXFOYHoOcVvvjLwzCWzKE';
+    const CHAT_ID   = '1526252864';
+    // ──────────────────────────────────────────────────────────────
 
-    // Elementos
-    const fotoInput = document.getElementById('fotoInput');
-    const previewImg = document.getElementById('preview');
+    const fotoInput   = document.getElementById('fotoInput');
+    const previewImg  = document.getElementById('preview');
     const mensajeInput = document.getElementById('mensaje');
-    const enviarBtn = document.getElementById('enviarBtn');
-    const statusDiv = document.getElementById('status');
+    const enviarBtn   = document.getElementById('enviarBtn');
+    const statusDiv   = document.getElementById('status');
     const progressDiv = document.getElementById('progress');
     const progressBar = document.getElementById('progressBar');
+    const charCount   = document.getElementById('charCount');
 
     let archivoRedimensionado = null;
 
-    // Al elegir una foto (desde cámara o galería)
+    // Contador de caracteres
+    mensajeInput.addEventListener('input', () => {
+        charCount.textContent = mensajeInput.value.length;
+    });
+
+    // Al elegir una foto
     fotoInput.addEventListener('change', async (event) => {
         const file = event.target.files[0];
         if (!file || !file.type.startsWith('image/')) {
-            statusDiv.innerText = '⚠️ Selecciona una imagen válida.';
+            setStatus('⚠️ Seleccioná una imagen válida.', '#ffe0e0');
             return;
         }
 
-        statusDiv.innerText = '🖼️ Procesando imagen...';
+        setStatus('🖼️ Procesando imagen...', '#eef2ff');
         progressDiv.style.display = 'block';
         progressBar.style.width = '30%';
 
         try {
-            // Redimensionar la imagen para evitar error de memoria
-            const imagenRedimensionada = await resizeImage(file, 1280, 0.7);
-            archivoRedimensionado = imagenRedimensionada;
+            archivoRedimensionado = await resizeImage(file, 1280, 0.82);
 
             // Vista previa
             const reader = new FileReader();
@@ -276,25 +186,24 @@
                 previewImg.src = e.target.result;
                 previewImg.style.display = 'block';
             };
-            reader.readAsDataURL(imagenRedimensionada);
+            reader.readAsDataURL(archivoRedimensionado);
 
             progressBar.style.width = '100%';
             setTimeout(() => {
                 progressDiv.style.display = 'none';
                 progressBar.style.width = '0%';
             }, 500);
-            statusDiv.innerText = '✅ Foto lista. Ahora escribe tu mensaje.';
-            statusDiv.style.background = '#d4fcdc';
+
+            setStatus('✅ Foto lista. Ahora escribí tu mensaje.', '#d4fcdc');
         } catch (error) {
             console.error(error);
-            statusDiv.innerText = '❌ Error al procesar la foto. Intenta con otra más pequeña.';
-            statusDiv.style.background = '#ffe0e0';
+            setStatus('❌ Error al procesar la foto. Intentá con otra más pequeña.', '#ffe0e0');
             progressDiv.style.display = 'none';
             archivoRedimensionado = null;
         }
     });
 
-    // Función para redimensionar la imagen (usando canvas)
+    // Redimensionar imagen con canvas
     function resizeImage(file, maxWidth, quality) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -303,24 +212,20 @@
                 const img = new Image();
                 img.src = e.target.result;
                 img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let width = img.width;
-                    let height = img.height;
+                    let { width, height } = img;
                     if (width > maxWidth) {
-                        height = (height * maxWidth) / width;
-                        width = maxWidth;
+                        height = Math.round((height * maxWidth) / width);
+                        width  = maxWidth;
                     }
-                    canvas.width = width;
+                    const canvas = document.createElement('canvas');
+                    canvas.width  = width;
                     canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
                     canvas.toBlob((blob) => {
                         if (blob) {
-                            // Crear un archivo desde el blob
-                            const resizedFile = new File([blob], file.name, { type: 'image/jpeg', lastModified: Date.now() });
-                            resolve(resizedFile);
+                            resolve(new File([blob], 'foto_fan.jpg', { type: 'image/jpeg', lastModified: Date.now() }));
                         } else {
-                            reject(new Error('No se pudo redimensionar'));
+                            reject(new Error('No se pudo redimensionar la imagen'));
                         }
                     }, 'image/jpeg', quality);
                 };
@@ -330,71 +235,71 @@
         });
     }
 
-    // Enviar a Telegram
-    async function enviarATelegram(fotoBlob, caption) {
+    // Enviar a Telegram  ← AQUÍ ESTABA EL BUG PRINCIPAL
+    async function enviarATelegram(foto, caption) {
         const formData = new FormData();
         formData.append('chat_id', CHAT_ID);
-        formData.append('photo', fotoBlob, 'foto_usuario.jpg');
+        formData.append('photo', foto, 'foto_fan.jpg');
         formData.append('caption', caption);
 
-        const url = `https://api.telegram.org/bot${8985720403:AAFEd2JJtq7zfUCXFOYHoOcVvvjLwzCWzKE}/sendPhoto`;
+        // ✅ Usamos la variable BOT_TOKEN correctamente
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
 
-        try {
-            const response = await fetch(url, { method: 'POST', body: formData });
-            const data = await response.json();
-            if (data.ok) {
-                return { success: true };
-            } else {
-                throw new Error(data.description || 'Error al enviar');
-            }
-        } catch (error) {
-            return { success: false, error: error.message };
+        const response = await fetch(url, { method: 'POST', body: formData });
+        const data = await response.json();
+
+        if (data.ok) {
+            return { success: true };
+        } else {
+            throw new Error(data.description || 'Error desconocido de Telegram');
         }
     }
 
     // Botón enviar
     enviarBtn.addEventListener('click', async () => {
         const mensaje = mensajeInput.value.trim();
+
         if (!archivoRedimensionado) {
-            statusDiv.innerText = '❌ Por favor, selecciona una foto primero.';
-            statusDiv.style.background = '#ffe0e0';
+            setStatus('❌ Por favor, seleccioná una foto primero.', '#ffe0e0');
             return;
         }
-        if (mensaje === '') {
-            statusDiv.innerText = '❌ Escribe un mensaje para la banda.';
-            statusDiv.style.background = '#ffe0e0';
+        if (!mensaje) {
+            setStatus('❌ Escribí un mensaje para la banda.', '#ffe0e0');
             return;
         }
 
         enviarBtn.disabled = true;
-        enviarBtn.innerText = '📡 Enviando...';
-        statusDiv.innerText = '⏳ Subiendo foto y mensaje...';
-        statusDiv.style.background = '#eef2ff';
+        enviarBtn.textContent = '📡 Enviando...';
+        setStatus('⏳ Subiendo foto y mensaje...', '#eef2ff');
 
-        const caption = `🎤 Mensaje del fan:\n\n${mensaje}`;
-        const resultado = await enviarATelegram(archivoRedimensionado, caption);
-
-        if (resultado.success) {
-            statusDiv.innerText = '🎉 ¡Enviado! La banda lo recibirá al instante. Gracias 💙';
-            statusDiv.style.background = '#d4fcdc';
-            // Opcional: limpiar formulario
-            // mensajeInput.value = '';
-            // fotoInput.value = '';
-            // previewImg.style.display = 'none';
-            // archivoRedimensionado = null;
-        } else {
-            statusDiv.innerText = `⚠️ Error: ${resultado.error}. Intenta de nuevo.`;
-            statusDiv.style.background = '#ffe0e0';
+        try {
+            const caption = `🎤 Mensaje de un fan:\n\n${mensaje}`;
+            await enviarATelegram(archivoRedimensionado, caption);
+            setStatus('🎉 ¡Enviado! La banda lo recibirá al instante. ¡Gracias! 💙', '#d4fcdc');
+            // Limpiar formulario
+            mensajeInput.value = '';
+            charCount.textContent = '0';
+            fotoInput.value = '';
+            previewImg.style.display = 'none';
+            archivoRedimensionado = null;
+        } catch (error) {
+            console.error(error);
+            setStatus(`⚠️ Error: ${error.message}. Intentá de nuevo.`, '#ffe0e0');
+        } finally {
+            enviarBtn.disabled = false;
+            enviarBtn.textContent = '📨 Enviar mensaje y foto';
         }
 
-        enviarBtn.disabled = false;
-        enviarBtn.innerText = '📨 Enviar mensaje y foto';
     });
 
-    // Tocar el área para abrir selector
-    document.getElementById('photoArea').addEventListener('click', () => {
-        fotoInput.click();
-    });
+    // Tocar el área de foto
+    document.getElementById('photoArea').addEventListener('click', () => fotoInput.click());
+
+    // Helper para actualizar el estado
+    function setStatus(msg, bg) {
+        statusDiv.textContent = msg;
+        statusDiv.style.background = bg || 'rgba(255,255,255,0.92)';
+    }
 </script>
 </body>
 </html>
